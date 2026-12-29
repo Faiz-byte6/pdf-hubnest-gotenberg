@@ -2,45 +2,35 @@ FROM gotenberg/gotenberg:9-libreoffice
 
 USER root
 
-# Install comprehensive fonts (Microsoft twins, icons, emojis, math, Devanagari/Hindi, CJK, Arabic)
-# plus image/SVG/vector rendering libraries for sharp embedded graphics
+# Debian-verified fonts (Microsoft twins, icons, emojis, math, Devanagari/Hindi, CJK)
+# plus SVG & image rendering libraries
 RUN apt-get update && apt-get install -y --no-install-recommends \
     fontconfig \
-    # Metric-compatible Microsoft Word fonts (Calibri, Cambria, Arial, Times New Roman, Courier)
     fonts-crosextra-carlito \
     fonts-crosextra-caladea \
     fonts-liberation \
     fonts-liberation2 \
-    # Core & modern web/resume fonts (Roboto, Open Sans, Lato, Inter-like, DejaVu, FreeFont, Ubuntu)
     fonts-dejavu \
     fonts-dejavu-core \
     fonts-dejavu-extra \
     fonts-freefont-ttf \
     fonts-freefont-otf \
-    fonts-ubuntu \
     fonts-roboto \
     fonts-open-sans \
     fonts-lato \
     fonts-inter \
-    # Icons, Symbols, Checkmarks, Emojis & Math glyphs
     fonts-symbola \
     fonts-font-awesome \
-    fonts-material-design-icons-iconfont \
     fonts-noto-color-emoji \
-    fonts-stix \
-    # Complete International & Indian language support (Hindi/Devanagari, Bengali, Tamil, Arabic, CJK)
     fonts-noto-core \
     fonts-noto-extra \
     fonts-lohit-deva \
     fonts-gargi \
     fonts-samyak-deva \
     fonts-noto-cjk \
-    # Vector, SVG & image decoding libraries for crisp graphics inside DOCX/PPTX/HTML
+    fonts-stix \
     librsvg2-2 \
     librsvg2-common \
-    libgdk-pixbuf-2.0-0 \
-    libjpeg-turbo8 \
-    libpng16-16 \
     libwebp7 \
     imagemagick \
     && rm -rf /var/lib/apt/lists/*
